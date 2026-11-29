@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Introducción a las bases de datos relacionales, sus tablas, relaciones y ventajas.">
+        <title>Bases de datos relacionales</title>
+        <style>
+            :root {
+                color-scheme: light;
+                --ink: #172554;
+                --muted: #475569;
+                --accent: #0f766e;
+                --paper: #ffffff;
+                --background: #f1f5f9;
+            }
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+                line-height: 1.65;
+                color: var(--ink);
+                background: var(--background);
+            }
+            header {
+                padding: 4rem 1.5rem;
+                color: white;
+                text-align: center;
+                background: linear-gradient(135deg, #0f766e, #1d4ed8);
+            }
+            header p { max-width: 650px; margin: 1rem auto 0; color: #e0f2fe; }
+            h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; }
+            h2 { margin-top: 0; color: #0f766e; }
+            main { width: min(900px, calc(100% - 2rem)); margin: 2rem auto; }
+            section {
+                margin-bottom: 1.25rem;
+                padding: 1.5rem;
+                border-radius: 12px;
+                background: var(--paper);
+                box-shadow: 0 4px 16px #0f172a0d;
+            }
+            p, li { color: var(--muted); }
+            .example {
+                overflow-x: auto;
+                padding: 1rem;
+                border-left: 4px solid var(--accent);
+                border-radius: 4px;
+                background: #f0fdfa;
+            }
+            code { color: #115e59; font-family: ui-monospace, monospace; }
+            footer { padding: 1rem; text-align: center; color: var(--muted); }
+            footer p { margin: 0; }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Bases de datos relacionales</h1>
+            <p>Una forma organizada y confiable de almacenar información y conectar los datos que tienen relación entre sí.</p>
+        </header>
+        <main>
+            <section aria-labelledby="que-son">
+                <h2 id="que-son">¿Qué son?</h2>
+                <p>Una base de datos relacional organiza la información en tablas. Cada tabla representa un tipo de elemento —por ejemplo, clientes o productos— y sus filas contienen registros. Las columnas describen las características de esos registros.</p>
+            </section>
+
+            <section aria-labelledby="relaciones">
+                <h2 id="relaciones">Tablas, claves y relaciones</h2>
+                <p>La <strong>clave primaria</strong> identifica de manera única cada fila. Una <strong>clave foránea</strong> apunta a una clave de otra tabla y permite relacionar los registros sin repetir innecesariamente la información.</p>
+                <div class="example">
+                    <strong>Ejemplo de una tienda:</strong>
+                    <p><code>Clientes(id_cliente, nombre)</code><br>
+                    <code>Pedidos(id_pedido, fecha, id_cliente)</code></p>
+                    <p>El campo <code>id_cliente</code> en Pedidos conecta cada pedido con el cliente que lo realizó.</p>
+                </div>
+            </section>
+
+            <section aria-labelledby="sql">
+                <h2 id="sql">¿Cómo se consultan?</h2>
+                <p>Muchos sistemas relacionales utilizan SQL (Lenguaje de Consulta Estructurado) para crear tablas, agregar datos y hacer consultas. Por ejemplo:</p>
+                <div class="example"><code>SELECT nombre FROM Clientes;</code></div>
+                <p>Esta consulta obtiene los nombres registrados en la tabla Clientes.</p>
+            </section>
+
+            <section aria-labelledby="ventajas">
+                <h2 id="ventajas">Ventajas y usos</h2>
+                <ul>
+                    <li>Ayudan a mantener los datos organizados y reducir duplicaciones.</li>
+                    <li>Las claves permiten establecer relaciones claras entre diferentes tipos de información.</li>
+                    <li>Las reglas de integridad ayudan a conservar datos coherentes.</li>
+                    <li>Se usan en tiendas en línea, bancos, sistemas de reservas y muchas otras aplicaciones.</li>
+                </ul>
+                <p>Entre los sistemas de gestión relacional más conocidos se encuentran PostgreSQL, MySQL, SQLite, Microsoft SQL Server y Oracle Database.</p>
+            </section>
+        </main>
+        <footer>
+            <p>Introducción educativa a las bases de datos relacionales.</p>
+        </footer>
+    </body>
+</html>
